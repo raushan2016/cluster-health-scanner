@@ -251,6 +251,35 @@ run_nccl_gpudirect() {
     tee "${benchmark}_${nhosts}_${gpu_per_node}_${socket_ifnames}_i${iter}.txt"
 }
 
+run_nccl_tcp() {
+  local -r benchmark=$1
+  local -r ld_library_path_override=$2
+  local -r gpu_per_node=$3
+  local -r socket_ifnames=$4
+  local -r data_b=$5
+  local -r data_e=$6
+  local nhosts=2
+  if [[ -n "$7" ]]; then
+    nhosts=$7
+  fi
+  local channels_per_gpu=1
+  if [[ -n "$8" ]]; then
+    channels_per_gpu=$8
+  fi
+  local -r iter=20
+
+  LD_LIBRARY_PATH=${ld_library_path_override} \
+  mpirun --mca btl tcp,self --mca btl_tcp_if_include eth0 --allow-run-as-root \
+    -np $(( gpu_per_node * "${nhosts}" )) \
+    --hostfile "${SCRIPT_DIR}/hostfiles${nhosts}/hostfile${gpu_per_node}" \
+    -x NCCL_SOCKET_IFNAME=eth0 \
+    -x LD_LIBRARY_PATH -x PATH \
+    -x NCCL_DEBUG=INFO -x NCCL_DEBUG_SUBSYS=ENV \
+    /third_party/nccl-tests-mpi/build/"${benchmark}" \
+      -b "${data_b}" -e "${data_e}" -f 2 -g 1 -w 5 --iters 20 2>&1 | \
+    tee "${benchmark}_${nhosts}_${gpu_per_node}_${socket_ifnames}_i${iter}.txt"
+}
+
 
 plugin_name=$1
 shift
@@ -262,6 +291,8 @@ elif [[ "$plugin_name" == "fastrak_debian" ]]; then
   run_nccl_fastrak_debian "$@"
 elif [[ "$plugin_name" == "gpudirect" ]]; then
   run_nccl_gpudirect "$@"
+elif [[ "$plugin_name" == "tcp" ]]; then
+  run_nccl_tcp "$@"
 else
   echo "Error: Invalid argument. Please specify 'fastrak' or 'gpudirect'."
   exit 1

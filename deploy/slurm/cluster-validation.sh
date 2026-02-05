@@ -43,6 +43,7 @@ Usage:
                     valid partitions.
   --dcgm         Run only DCGM diagnostic
   --nccl         Run only NCCL test
+  --nccl         Run only NCCL test
   --machine-type  Machine type of the nodes. Supported values are a3-highgpu-8g,
                     a3-megagpu-8g, a3-ultragpu-8g and a4-highgpu-8g.
   --drain-bad-nodes  Drain nodes that fail diagnostics

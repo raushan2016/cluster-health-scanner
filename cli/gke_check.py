@@ -282,6 +282,8 @@ class GkeCheck(check.Check):
     """Get the values file for the check."""
     base_path = 'deploy/helm/health_runner/'
     match self.machine_type:
+      case 'a2-highgpu-8g':
+        return base_path + 'a2.yaml'
       case 'a3-highgpu-8g':
         return base_path + 'a3high.yaml'
       case 'a3-megagpu-8g':

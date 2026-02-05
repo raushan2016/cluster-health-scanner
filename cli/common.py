@@ -23,6 +23,7 @@ SUPPORTED_ORCHESTRATORS = frozenset([
 ])
 
 SUPPORTED_MACHINE_TYPES = frozenset([
+    'a2-highgpu-8g',
     'a3-highgpu-8g',
     'a3-megagpu-8g',
     'a3-ultragpu-8g',

@@ -40,6 +40,7 @@ _SUPPORTED_MACHINE_TYPES.remove('a4-highgpu-8g')
 _SUPPORTED_MACHINE_TYPES.remove('a4x-highgpu-4g')
 
 GKE_DEPENDENCIES_BY_MACHINE = {
+    'a2-highgpu-8g': dependencies.GKE_DEPENDENCY_PARSERS,
     'a3-ultragpu-8g': dependencies.GKE_DEPENDENCY_PARSERS,
     'a3-megagpu-8g': dependencies.GKE_DEPENDENCY_PARSERS,
     'a3-highgpu-8g': dependencies.GKE_DEPENDENCY_PARSERS,

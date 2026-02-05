@@ -160,6 +160,8 @@ spec:
           /scripts/container_entry.sh install --install-nccl
           cp -R /var/lib/tcpxo/. /usr/local/tcpxo
           echo "installation finishes"
++          {{- else if eq .Values.health_check.env.INSTANCE_TYPE "a2-highgpu-8g" }}
++          echo "No special plugin installation needed for A2"
           {{- end }}
       {{- /* Different tcpd-daemon container depending on accelerator type */}}
       shareProcessNamespace: true

@@ -17,6 +17,20 @@
 import config_pb2
 
 
+def _create_a2_config():
+  return config_pb2.ASeriesConfig(
+      instance_type="a2-highgpu-8g",
+      second_pass_yaml_path="a2/nccl_secondpass.yaml",
+      nccl_test_command_template=(
+          "bash /scripts/run-nccl-combined-plugins.sh tcp {benchmark}"
+          " {ld_library_path} 8 eth0"
+          " {start_message_size} {end_message_size} {nhosts} 1 {iterations}"
+      ),
+      default_threshold=10,
+      ld_library_path="/usr/local/nvidia/lib64/",
+  )
+
+
 def _create_a3_config():
   return config_pb2.ASeriesConfig(
       instance_type="a3-highgpu-8g",
@@ -128,7 +142,9 @@ def get_config(instance_type: str) -> config_pb2.ASeriesConfig:
   Raises:
     ValueError: If the instance type is not supported.
   """
-  if instance_type == "a3-highgpu-8g":
+  if instance_type == "a2-highgpu-8g":
+    return _create_a2_config()
+  elif instance_type == "a3-highgpu-8g":
     return _create_a3_config()
   elif instance_type == "a3-megagpu-8g":
     return _create_a3plus_config()
